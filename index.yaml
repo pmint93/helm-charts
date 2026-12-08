@@ -1849,6 +1849,23 @@ entries:
   single-deployment:
   - apiVersion: v2
     appVersion: latest
+    created: "2026-12-08T09:31:46.736158034Z"
+    dependencies:
+    - name: prefapp-helm
+      repository: https://prefapp.github.io/prefapp-helm
+      version: 0.11.0
+    description: A Helm chart for single deployment application
+    digest: b7fb634504b7ca50bb8545a77985e71cdddf4e6b31bdc1ea4543af0d2bd9d6af
+    maintainers:
+    - email: phamminhthanh69@gmail.com
+      name: pmint93
+    name: single-deployment
+    type: application
+    urls:
+    - https://github.com/pmint93/helm-charts/releases/download/single-deployment-0.7.0/single-deployment-0.7.0.tgz
+    version: 0.7.0
+  - apiVersion: v2
+    appVersion: latest
     created: "2026-07-16T03:49:00.415563599Z"
     dependencies:
     - name: prefapp-helm
