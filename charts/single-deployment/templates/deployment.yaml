@@ -15,8 +15,8 @@ pod_labels:
   {{- include "single-deployment.selectorLabels" . | nindent 4 }}
 pod_annotations:
   checksum/env-secret: {{ include (print $.Template.BasePath "/env-secret.yaml") . | sha256sum }}
-  checksum/files-secret: {{ include (print $.Template.BasePath "/files-secret.yaml") . | sha256sum }}
-  checksum/files-config: {{ include (print $.Template.BasePath "/files-config.yaml") . | sha256sum }}
+  checksum/secret-files: {{ include (print $.Template.BasePath "/secret-files.yaml") . | sha256sum }}
+  checksum/config-files: {{ include (print $.Template.BasePath "/config-files.yaml") . | sha256sum }}
   {{- with .Values.podAnnotations }}
   {{ toYaml . | nindent 2 }}
   {{- end }}

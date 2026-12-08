@@ -1,0 +1,11 @@
+{{- define "single-deployment.config_files.data" -}}
+name: {{ template "single-deployment.fullname" . }}-files
+labels:
+  {{- include "single-deployment.labels" . | nindent 2 }}
+data:
+  {{- toYaml .Values.configFiles | nindent 2 }}
+{{- end -}}
+
+{{- if .Values.configFiles }}
+{{ include "ph.configmap.render" (include "single-deployment.config_files.data" . | fromYaml ) }}
+{{- end }}
