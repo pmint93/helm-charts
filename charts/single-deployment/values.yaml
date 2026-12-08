@@ -191,7 +191,26 @@ extraVolumeMounts: []
 ## Additional containers to the pod.
 extraContainers: []
 
-## Extra files to be created as secret, which usually be used to mount into containers using extraVolumes and extraVolumeMounts
+## Extra files to be created as the "<fullname>-files" Secret, which usually be used to mount into containers using extraVolumes and extraVolumeMounts
 ## File data should be base64 encoded, to support non-text file format
-filesSecret: {}
+## `filesSecret` (deprecated) is still accepted and merged; `secretFiles` wins on duplicate keys.
+secretFiles: {}
   # config.json: "eyJleGFtcGxlIjogInZhbHVlIn0K"
+
+## Extra plain-text files (usually config files) to be created as the "<fullname>-files" ConfigMap,
+## which usually be used to mount into containers using extraVolumes and extraVolumeMounts.
+## Content is NOT secret, put credentials in secretFiles instead.
+configFiles: {}
+  # config.yaml: |
+  #   server:
+  #     port: 8080
+  #
+  # Mount example:
+  # extraVolumes:
+  #   - name: config-files
+  #     configMap:
+  #       name: <fullname>-files
+  # extraVolumeMounts:
+  #   - name: config-files
+  #     mountPath: /etc/app/config.yaml
+  #     subPath: config.yaml
