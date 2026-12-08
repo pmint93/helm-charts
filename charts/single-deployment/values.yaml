@@ -195,3 +195,21 @@ extraContainers: []
 ## File data should be base64 encoded, to support non-text file format
 filesSecret: {}
   # config.json: "eyJleGFtcGxlIjogInZhbHVlIn0K"
+
+## Extra plain-text files (usually config files) to be created as the "<fullname>-files-config" ConfigMap,
+## which usually be used to mount into containers using extraVolumes and extraVolumeMounts.
+## Content is NOT secret, put credentials in filesSecret instead.
+configFiles: {}
+  # config.yaml: |
+  #   server:
+  #     port: 8080
+  #
+  # Mount example:
+  # extraVolumes:
+  #   - name: files-config
+  #     configMap:
+  #       name: <fullname>-files-config
+  # extraVolumeMounts:
+  #   - name: files-config
+  #     mountPath: /etc/app/config.yaml
+  #     subPath: config.yaml
