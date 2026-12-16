@@ -1,4 +1,4 @@
-# Helm charts
+# Helm charts - Metabase
 
 [![Artifact HUB](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/pmint93)](https://artifacthub.io/packages/search?repo=pmint93)
 
